@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alflag-themis"
+version = "0.1.0"
+description = "Service health probes and guarded MySQL ReplicaSet operations"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["dnspython==2.8.0"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "ruff==0.16.5", "build==1.6.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
